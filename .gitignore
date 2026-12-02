@@ -1,0 +1,22 @@
+# Ignore deez
+straight/repos/
+straight/build/
+straight/build-cache.el
+straight/links/
+
+elpa/
+*.elc
+eln-cache/
+
+server/
+auto-save-list/
+url/
+org-persist/
+recentf
+bookmarks
+transient/
+tramp
+org-files/
+*~
+\#*\#
+.\#*
