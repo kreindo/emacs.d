@@ -60,6 +60,9 @@
   (setq-default indent-tabs-mode nil)
   (setq-default tab-width 2))
 
+(use-package all-the-icons
+  :if (display-graphic-p))
+
 (use-package evil
   :demand ; No lazy loading
   :config
@@ -101,17 +104,49 @@
 
 (use-package org-modern
   :ensure t
-  :init
+  :hook ((org-mode . org-modern-mode)
+         (org-agenda-finalize . org-modern-agenda))
+  :config
   (setq org-modern-fold-stars
         '(("▶" . "▼")   ; level 1
           ("▷" . "▽")   ; level 2
           ("▹" . "▿")   ; level 3
           ("▸" . "▾"))) ; level 4+
-  :hook ((org-mode . org-modern-mode)
-         (org-agenda-finalize . org-modern-agenda)))
+  (setq org-modern-priority '((?A . "URGENT")
+                         (?B . "NORMAL")
+                         (?C . "LOW"))))
+
+(setq org-priority-faces
+      '((?A . (:background "#e53935" :foreground "#ffffff" :weight bold))
+        (?B . (:background "#fb8c00" :foreground "#ffffff" :weight bold))
+        (?C . (:background "#1e88e5" :foreground "#ffffff"))))
 
 (use-package elcord
   :ensure t)
 
 (use-package magit
   :ensure t)
+
+(use-package page-break-lines
+  :demand t
+  :config
+  (global-page-break-lines-mode 1))
+
+(use-package dashboard
+  :demand t
+  :custom-face
+  (dashboard-banner-logo-title ((t (:foreground "#204786" :weight bold))))
+  (dashboard-heading ((t (:foreground "#204786" :weight bold))))
+  (dashboard-items-face ((t (:foreground "#6a1b9a"))))
+  :hook
+  (dashboard-mode . (lambda ()
+                      (face-remap-add-relative 'default :background "#FEF28A")
+                      (face-remap-add-relative 'fringe :background "#1e1e2e")))
+  :config
+  ;(setq dashboard-page-separator "\n----------------------------\n")
+  ;(setq dashboard-page-separator "\n\n")
+  (setq dashboard-startup-banner
+        (expand-file-name "~/.emacs.d/banner/komaro-dithered-sliced.jpg")
+        dashboard-center-content t
+        dashboard-page-separator "\n\f\n")
+  (dashboard-setup-startup-hook))
