@@ -61,6 +61,7 @@
   (setq-default tab-width 2))
 
 (use-package all-the-icons
+  :ensure t
   :if (display-graphic-p))
 
 (use-package evil
