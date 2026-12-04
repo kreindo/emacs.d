@@ -78,7 +78,7 @@
 (use-package doom-themes
   :demand
   :config
-  (load-theme 'doom-nord-light t))
+  (load-theme 'doom-nord t))
 
 (use-package emacs
   :init
