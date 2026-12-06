@@ -142,8 +142,8 @@
   (dashboard-items-face ((t (:foreground "#6a1b9a"))))
   :hook
   (dashboard-mode . (lambda ()
-                      (face-remap-add-relative 'default :background "#131323"
-                                                        :foreground "#131323")
+                      (face-remap-add-relative 'default :background "#fff584"
+                                                        :foreground "#cdd6f4")
                       (face-remap-add-relative 'fringe :background "#1e1e2e")))
   :config
   ;(setq dashboard-page-separator "\n----------------------------\n")
