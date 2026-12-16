@@ -135,6 +135,7 @@
 
 (use-package dashboard
   :demand t
+  :bind ("C-c d" . dashboard-open)
   :custom-face
   (dashboard-banner-logo-title ((t (:foreground "#204786" :weight bold))))
   (dashboard-heading ((t (:foreground "#204786" :weight bold))))
@@ -142,17 +143,19 @@
   (dashboard-items-face ((t (:foreground "#6a1b9a"))))
   :hook
   (dashboard-mode . (lambda ()
-                      (face-remap-add-relative 'default :background "#fff584"
-                                                        :foreground "#cdd6f4")
-                      (face-remap-add-relative 'fringe :background "#1e1e2e")))
+                      (face-remap-add-relative 'default :background "#FEF28A")
+                      (face-remap-add-relative 'fringe :background "#FEF28A")))
   :config
   ;(setq dashboard-page-separator "\n----------------------------\n")
   ;(setq dashboard-page-separator "\n\n")
+  (setq initial-buffer-choice (lambda () (get-buffer-create "*dashboard*")))
   (setq dashboard-startup-banner
         (expand-file-name "~/.emacs.d/banner/komaro-dithered-sliced.jpg")
         dashboard-center-content t
         dashboard-page-separator "\n\f\n")
   (dashboard-setup-startup-hook))
+
+(use-package org-tree-slide)
 
 (use-package powershell
   :ensure t)
