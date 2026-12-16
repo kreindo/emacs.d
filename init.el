@@ -135,7 +135,6 @@
 
 (use-package dashboard
   :demand t
-  :bind ("C-c d" . dashboard-open)
   :custom-face
   (dashboard-banner-logo-title ((t (:foreground "#204786" :weight bold))))
   (dashboard-heading ((t (:foreground "#204786" :weight bold))))
@@ -149,11 +148,11 @@
   :config
   ;(setq dashboard-page-separator "\n----------------------------\n")
   ;(setq dashboard-page-separator "\n\n")
-  (setq initial-buffer-choice (lambda () (get-buffer-create "*dashboard*")))
   (setq dashboard-startup-banner
         (expand-file-name "~/.emacs.d/banner/komaro-dithered-sliced.jpg")
         dashboard-center-content t
         dashboard-page-separator "\n\f\n")
-  (dashboard-setup-startup-hook))d
+  (dashboard-setup-startup-hook))
 
-(use-package org-tree-slide)
+(use-package powershell
+  :ensure t)
